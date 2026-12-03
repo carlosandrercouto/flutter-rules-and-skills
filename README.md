@@ -192,53 +192,103 @@ Meta-skill: guia para criar novas skills seguindo o padrão desta coleção.
 
 ---
 
+### 🤖 Squad de Desenvolvimento (Flutter + React/Vite)
+
+Conjunto de 5 skills que funcionam como uma **squad de agentes** com papéis definidos, passando o trabalho de um para o outro via arquivos Markdown (handoff) e com **checkpoints humanos obrigatórios** entre as fases. Suporta projetos **Flutter** e **React + Vite + TypeScript** e três tipos de task, cada um com fluxo próprio:
+
+- **`NEW_PROJECT`**: projeto do zero (fundação técnica + MVP)
+- **`FEATURE`**: nova implementação em projeto existente
+- **`BUGFIX`**: correção de bug em projeto existente (reprodução, causa raiz e teste de regressão)
+
+| Skill | Papel | Entrega |
+|-------|-------|---------|
+| [squad-orchestrator](.agents/skills/squad-orchestrator/SKILL.md) | Orquestrador central (hub-and-spoke): confere a branch, classifica o tipo da task, controla a máquina de estados, aciona cada especialista e para nos checkpoints | `00-state.md` |
+| [squad-pm](.agents/skills/squad-pm/SKILL.md) | PM Técnico: inspeciona o repo, entrevista você e escreve o PRD (com Fundação Técnica em projeto novo e Relato/Diagnóstico em bug). Também resolve dúvidas escaladas | `01-prd.md` |
+| [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD em blueprint de telas, componentes e os 4 estados. Define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
+| [squad-dev](.agents/skills/squad-dev/SKILL.md) | Senior Dev: fundação do projeto (scaffold, lint, tema, testes), implementação de features e protocolo de correção de bug (teste que falha primeiro + correção mínima) | Código + testes |
+| [squad-qa-cr](.agents/skills/squad-qa-cr/SKILL.md) | QA & Code Review: Gate 1 (análise estática) + Gate 2 (validação funcional), com verificações específicas de fundação, regressão e não reprodução do bug | `03-qa-report.md` |
+
+As skills se apoiam em 3 **rules** em `.agents/rules/`:
+
+| Rule | Aplica-se a |
+|------|-------------|
+| [architecture-flutter.md](.agents/rules/architecture-flutter.md) | Projetos com `pubspec.yaml` (camadas, estado, null-safety, testes obrigatórios) + padrão para projetos do zero |
+| [architecture-react.md](.agents/rules/architecture-react.md) | Projetos com `package.json` React + Vite (TS estrito, hooks, acessibilidade, testes) + padrão para projetos do zero |
+| [design-system.md](.agents/rules/design-system.md) | Ambas as stacks (tokens, Material 3 + Liquid Glass, estados obrigatórios, alvos de toque) |
+
+**Quando ativa:** "/squad", "inicia uma nova task", "vamos fazer a feature X com a squad", "cria um app do zero com a squad", "corrige esse bug com a squad". O ponto de entrada é sempre o `squad-orchestrator`. Veja o passo a passo completo em [Como usar a Squad](#como-usar-a-squad).
+
+---
+
 ## Estrutura
 
 ```
 flutter-rules-and-skills/
 ├── README.md
-└── .agents/
-    ├── rules/
-    │   └── code-review-rules.md (gerado/atualizado por configurar-code-review no projeto alvo)
-    └── skills/
-        ├── trabalho-seguro/
-        │   ├── SKILL.md
-        │   └── references/
-        │       ├── kickoff-checklist.md
-        │       └── stop-and-ask.md
-        ├── abrir-pr/
-        │   └── SKILL.md
-        ├── revisar-pr/
-        │   └── SKILL.md
-        ├── comentarios-task-commits/
-        │   └── SKILL.md
-        ├── criar-commit-cz/
-        │   └── SKILL.md
-        ├── escrever-testes/
-        │   ├── SKILL.md
-        │   ├── references/
-        │   │   ├── moldes.md
-        │   │   ├── mocktail.md
-        │   │   ├── checklist-dod.md
-        │   │   └── cobertura.md
-        │   └── scripts/
-        │       ├── scaffold_tests.py
-        │       └── coverage_report.py
-        ├── valide-testes-unitarios/
-        │   └── SKILL.md
-        ├── assimilar-conhecimento-documentacao/
-        │   ├── SKILL.md
-        │   └── references/
-        │       ├── baseline-git.md
-        │       └── indice-hub.md
-        ├── consultar-documentacao-modulo/
-        │   └── SKILL.md
-        ├── configurar-code-review/
-        │   └── SKILL.md
-        ├── fazer-code-review/
-        │   └── SKILL.md
-        └── registrar-nova-skill/
-            └── SKILL.md
+├── .agents/
+│   ├── rules/
+│   │   ├── architecture-flutter.md
+│   │   ├── architecture-react.md
+│   │   ├── design-system.md
+│   │   └── code-review-rules.md (gerado/atualizado por configurar-code-review no projeto alvo)
+│   └── skills/
+│       ├── trabalho-seguro/
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       ├── kickoff-checklist.md
+│       │       └── stop-and-ask.md
+│       ├── abrir-pr/
+│       │   └── SKILL.md
+│       ├── revisar-pr/
+│       │   └── SKILL.md
+│       ├── comentarios-task-commits/
+│       │   └── SKILL.md
+│       ├── criar-commit-cz/
+│       │   └── SKILL.md
+│       ├── escrever-testes/
+│       │   ├── SKILL.md
+│       │   ├── references/
+│       │   │   ├── moldes.md
+│       │   │   ├── mocktail.md
+│       │   │   ├── checklist-dod.md
+│       │   │   └── cobertura.md
+│       │   └── scripts/
+│       │       ├── scaffold_tests.py
+│       │       └── coverage_report.py
+│       ├── valide-testes-unitarios/
+│       │   └── SKILL.md
+│       ├── assimilar-conhecimento-documentacao/
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       ├── baseline-git.md
+│       │       └── indice-hub.md
+│       ├── consultar-documentacao-modulo/
+│       │   └── SKILL.md
+│       ├── configurar-code-review/
+│       │   └── SKILL.md
+│       ├── fazer-code-review/
+│       │   └── SKILL.md
+│       ├── registrar-nova-skill/
+│       │   └── SKILL.md
+│       ├── squad-orchestrator/
+│       │   └── SKILL.md
+│       ├── squad-pm/
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       └── prd-template.md
+│       ├── squad-ux/
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       └── ux-spec-template.md
+│       ├── squad-dev/
+│       │   └── SKILL.md
+│       └── squad-qa-cr/
+│           ├── SKILL.md
+│           └── references/
+│               └── qa-checklist.md
+└── docs/
+    └── tasks/
+        └── .gitkeep (handoffs da Squad: docs/tasks/<TASK-ID>/)
 ```
 
 ## Como usar
@@ -263,6 +313,120 @@ Cada `SKILL.md` é um documento markdown autocontido. Você pode:
 2. **Referenciar como arquivo** se o assistente suporta leitura de arquivos
 3. **Adaptar o frontmatter** para o formato de skills do seu assistente
 
+### Como usar a Squad
+
+#### 1. Instalação no projeto
+
+Copie as 5 skills da squad, as rules e a pasta de tasks para a raiz do seu projeto (Flutter ou React/Vite):
+
+```bash
+PROJETO=/caminho/do/projeto
+
+mkdir -p $PROJETO/.agents/skills $PROJETO/.agents/rules $PROJETO/docs/tasks
+cp -r .agents/skills/squad-* $PROJETO/.agents/skills/
+cp .agents/rules/architecture-flutter.md .agents/rules/architecture-react.md .agents/rules/design-system.md $PROJETO/.agents/rules/
+touch $PROJETO/docs/tasks/.gitkeep
+```
+
+> Se o projeto já tem tema ou Design System próprio, ele tem prioridade. O `design-system.md` atua só como complemento. Você pode copiar apenas a rule de arquitetura da sua stack.
+>
+> **Projeto do zero:** copie para uma pasta vazia (ou só com docs/requisitos). O orquestrador detecta que não há `pubspec.yaml`/`package.json` e conduz a criação do projeto.
+
+#### 2. Iniciando uma task
+
+No chat do assistente, chame o orquestrador com o pedido (pode ser só um título, o PM completa o resto com perguntas). Exemplos por tipo:
+
+```text
+/squad Criar do zero um app Flutter de controle de gastos pessoais        # NEW_PROJECT
+/squad Tela de extrato com filtro por período                             # FEATURE
+/squad Bug: o saldo não atualiza depois de excluir uma transação          # BUGFIX
+```
+
+ou em linguagem natural ("usa a squad para corrigir o bug do saldo").
+
+Antes de tudo o orquestrador (Passo 0):
+
+1. Detecta a stack (ou que o repositório está vazio).
+2. Confere a branch e avisa se você estiver na `main`/`develop` ou com alterações soltas.
+3. **Classifica a task** em `NEW_PROJECT`, `FEATURE` ou `BUGFIX` (pergunta se não estiver claro).
+
+Depois cria `docs/tasks/<TASK-ID>/` (ex: `TASK-001-extrato-filtro` ou `BUG-001-saldo-exclusao`) e o `00-state.md`, que registra tipo da task, stack, branch, fase atual, contador de ciclos QA/Dev e dúvidas abertas.
+
+#### 3. Fluxo por tipo de task
+
+| Etapa | `NEW_PROJECT` | `FEATURE` | `BUGFIX` sem impacto visual | `BUGFIX` com impacto visual |
+|-------|---------------|-----------|-----------------------------|-----------------------------|
+| PM | PRD + Fundação Técnica | PRD | PRD + Relato e Diagnóstico | PRD + Relato e Diagnóstico |
+| Checkpoint 1 | ✅ | ✅ | ✅ (única aprovação antes do código) | ✅ |
+| UX | Tema base + telas do MVP | Telas da feature | ⏭️ pula | Só o trecho afetado (antes/depois) |
+| Checkpoint 2 | ✅ | ✅ | ⏭️ pula | ✅ |
+| Dev | Fundação + implementação | Implementação + testes | Protocolo de correção | Protocolo de correção |
+| QA | Gates + checagem da fundação | Gates + regressão | Gates + teste de regressão do bug | Gates + teste de regressão do bug |
+| Checkpoint 3 | ✅ | ✅ | ✅ | ✅ |
+
+```mermaid
+flowchart TD
+    A["Pedido do usuário"] --> P0["Orquestrador: stack, branch e tipo da task"]
+    P0 --> PM["squad-pm: inspeciona repo + entrevista"]
+    PM --> C1{"CHECKPOINT 1: aprova o PRD?"}
+    C1 -- não --> PM
+    C1 -- "sim, BUGFIX sem impacto visual" --> DEV
+    C1 -- sim --> UX["squad-ux: gera 02-ux-spec.md"]
+    UX --> C2{"CHECKPOINT 2: aprova a UX Spec?"}
+    C2 -- não --> UX
+    C2 -- "sim, NEW_PROJECT" --> F["squad-dev: fundação do projeto"]
+    F --> DEV
+    C2 -- sim --> DEV["squad-dev: código + testes"]
+    DEV --> QA["squad-qa-cr: Gate 1 + Gate 2"]
+    QA -- "CHANGES_REQUESTED (até 3 ciclos)" --> DEV
+    QA -- "mais de 3 ciclos" --> B["BLOCKED: você decide"]
+    QA -- APPROVED --> C3{"CHECKPOINT 3: autoriza commit?"}
+    C3 --> DONE["DONE"]
+```
+
+| Momento | O que você faz |
+|---------|----------------|
+| **Entrevista do PM** | Responde às perguntas numeradas (o PM já leu o código, então só pergunta o que não dá pra deduzir). Em projeto novo, decide a fundação (stack, plataformas, arquitetura, estado, rotas, backend, identidade visual). Em bug, informa passos para reproduzir, esperado vs. atual, ambiente e evidências |
+| **Checkpoint 1** | Lê o resumo do `01-prd.md` (regras, fora de escopo, critérios de aceite `CA-XX`) e aprova ou pede ajustes. Em projeto novo, aprova a Fundação Técnica. Em bug, aprova o diagnóstico (causa raiz provável) e o plano de correção |
+| **Checkpoint 2** | Lê o resumo do `02-ux-spec.md` (fluxo, componentes reutilizados/novos, 4 estados de tela, tema base ou antes/depois) e aprova ou pede ajustes |
+| **Dúvida escalada** | Se UX, Dev ou QA encontrar lacuna, a task fica `BLOCKED: Dúvida para o PM`. O PM te faz a pergunta em linguagem de negócio, atualiza o PRD (com histórico de revisões) e o fluxo retoma de onde parou |
+| **Reclassificação** | Se o "bug" for na verdade comportamento nunca especificado, ou a correção exigir redesenho, o PM confirma com você e a task muda de tipo (ex: `BUGFIX` → `FEATURE`) |
+| **Checkpoint 3** | Revisa a entrega e o `03-qa-report.md` e autoriza (ou não) o commit. Nada é commitado sem sua permissão |
+
+#### 4. Artefatos gerados por task
+
+```
+docs/tasks/TASK-001-extrato-filtro/
+├── 00-state.md      # máquina de estados (orchestrator)
+├── 01-prd.md        # fonte única da verdade (squad-pm)
+├── 02-ux-spec.md    # blueprint de telas e estados (squad-ux; não existe em BUGFIX sem impacto visual)
+└── 03-qa-report.md  # veredito APPROVED / CHANGES_REQUESTED (squad-qa-cr)
+```
+
+#### Protocolos específicos do Dev
+
+- **Fundação (`NEW_PROJECT`):** scaffold (`flutter create` / `npm create vite`), lint estrito, estrutura de pastas, rotas e DI, tema base, setup de testes com teste de fumaça e `git init` se você autorizar. O padrão sugerido está na seção "Padrão para Projetos do Zero" de cada rule de arquitetura (Flutter: Feature-First + Cubit/Bloc + go_router + get_it + mocktail; React: TS estrito + Tailwind + TanStack Query + Zustand + React Router + Vitest). Qualquer desvio aprovado no PRD prevalece.
+- **Correção (`BUGFIX`):** reproduzir → confirmar causa raiz → teste que **falha** → correção mínima → teste passando + suíte verde → checar fluxos de risco. O QA confere que o teste de regressão falharia sem a correção e que o bug não reproduz mais.
+
+Como todo o handoff é em Markdown, você pode **pausar e retomar** a task em outra conversa: basta pedir "retoma a TASK-001 da squad" e o orquestrador lê o `00-state.md` para saber onde parou.
+
+#### 5. Usando um especialista isolado
+
+Cada skill também pode ser chamada sozinha, desde que os artefatos de entrada existam:
+
+- "Gera só o PRD dessa feature" → `squad-pm`
+- "Faz a UX Spec da TASK-001" → `squad-ux` (exige `01-prd.md`)
+- "Roda o QA da TASK-001" → `squad-qa-cr` (exige `01-prd.md` e, quando existir, `02-ux-spec.md`)
+
+#### 6. Pré-requisitos de verificação
+
+O Dev e o QA executam os comandos da stack, então eles precisam funcionar no projeto:
+
+- **Flutter:** `flutter analyze` e `flutter test`
+- **React/Vite:** `npx tsc --noEmit`, `npm run lint` e `npm run test` (scripts `lint` e `test` definidos no `package.json`)
+
+Em `NEW_PROJECT` esses comandos são configurados pelo próprio Dev na fase de fundação. Em projetos existentes, se algum script não existir, o Dev sinaliza a dúvida em vez de criar configuração por conta própria.
+
 ### Skills pessoais vs. projeto
 
 - **No projeto**: todos os devs do time usam (salvo no repositório)
@@ -280,6 +444,8 @@ As skills funcionam com qualquer projeto Flutter. As únicas dependências exter
 | `gh` CLI | `abrir-pr`, `revisar-pr` (modo PR) | Só para GitHub |
 | `glab` CLI | `abrir-pr`, `revisar-pr` (modo PR) | Só para GitLab |
 | Chrome/Edge | `coverage_report.py --png` | Só se quiser PNG |
+| Flutter SDK | `squad-dev`, `squad-qa-cr` (projetos Flutter) | Só para Flutter |
+| Node.js + npm | `squad-dev`, `squad-qa-cr` (projetos React/Vite) | Só para React/Vite |
 
 ## Licença
 
