@@ -2,11 +2,12 @@
 
 - **Tipo da Task:** <NEW_PROJECT | FEATURE | BUGFIX>
 - **Impacto Visual (BUGFIX):** <SIM | NÃO | N/A>
+- **Envolve API:** <SIM | NÃO>
 
 ## 1. Contexto Técnico do Repositório
 - **Stack:** <Flutter | React + Vite>
 - **Módulos / Arquivos Relacionados:** <listar caminhos relevantes encontrados no repo | N/A em NEW_PROJECT>
-- **Dependências / Integrações:** <APIs, Firebase, estado local, etc.>
+- **Dependências / Integrações:** <APIs, endpoints REST envolvidos, ambiente de teste, Firebase, estado local, etc.>
 
 ## 2. Objetivo e Descrição
 <Descrição clara do problema a resolver e do valor entregue ao usuário>

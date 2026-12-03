@@ -13,6 +13,7 @@ Estas regras aplicam-se automaticamente a qualquer projeto que contenha `pubspec
 - Use `const` sempre que possível para otimizar rebuilds.
 - Null-safety estrito: evite o operador `!` (bang) em dados externos ou assíncronos.
 - Trate explicitamente todos os erros de rede, cache e parsing usando tipos seguros (`Result`, `Either` ou exceções tipadas).
+- Quando existir contrato verificado em `01b-api-contract.md`, implemente models/`fromJson` respeitando estritamente as chaves reais, anulabilidade e coerções numéricas (`(json['x'] as num).toDouble()`), sem inventar campos, e use as fixtures sanitizadas nos testes unitários.
 
 ## 3. UI e Design System
 - Nunca use cores, fontes ou espaçamentos hardcoded (`Color(0xFF...)`) diretamente nas telas. Consuma `Theme.of(context)` e os tokens definidos no projeto ou em `.agents/rules/design-system.md`.

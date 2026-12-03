@@ -8,6 +8,7 @@
 - [ ] Linter / Analyzer (`flutter analyze` ou `eslint` + `tsc`) sem erros.
 - [ ] Aderência às `.agents/rules/` da stack e do Design System.
 - [ ] Código limpo, tipagem estrita e tratamento de exceções adequado.
+- [ ] Fidelidade ao `01b-api-contract.md` (models/`fromJson`/tipos, campos nulos, erros HTTP e fixtures sanitizadas) `<ou N/A se sem API>`.
 - [ ] Cobertura de testes unitários e de widget/componente satisfatória.
 
 ## Gate 2 — Validação Funcional (Critérios de Aceite)
