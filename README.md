@@ -202,7 +202,7 @@ Conjunto de 6 skills que funcionam como uma **squad de agentes** com papéis def
 
 | Skill | Papel | Entrega |
 |-------|-------|---------|
-| [squad-orchestrator](.agents/skills/squad-orchestrator/SKILL.md) | Orquestrador central (hub-and-spoke): confere a branch, classifica o tipo da task, controla a máquina de estados, aciona cada especialista e para nos checkpoints | `00-state.md` |
+| [squad-orchestrator](.agents/skills/squad-orchestrator/SKILL.md) | **Maestro**, orquestrador central (hub-and-spoke): nunca edita código nem escreve specs; apenas confere a branch, classifica a task, controla o `00-state.md`, conduz checkpoints e **delega** cada fase via `invoke_subagent` | `00-state.md` |
 | [squad-pm](.agents/skills/squad-pm/SKILL.md) | PM Técnico: inspeciona o repo, entrevista você e escreve o PRD (com Fundação Técnica em projeto novo e Relato/Diagnóstico em bug). Também resolve dúvidas escaladas | `01-prd.md` |
 | [squad-api](.agents/skills/squad-api/SKILL.md) | Backend Inspector (sob demanda quando `Envolve API: SIM`): dispara `curl` seguro, valida contratos REST reais, isola Front vs. Back em bugs e gera fixtures sanitizadas | `01b-api-contract.md` |
 | [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD (e o contrato real da API) em blueprint de telas, componentes e os 4 estados. Define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
@@ -217,7 +217,7 @@ As skills se apoiam em 3 **rules** em `.agents/rules/`:
 | [architecture-react.md](.agents/rules/architecture-react.md) | Projetos com `package.json` React + Vite (TS estrito, hooks, acessibilidade, testes) + padrão para projetos do zero |
 | [design-system.md](.agents/rules/design-system.md) | Ambas as stacks (tokens, Material 3 + Liquid Glass, estados obrigatórios, alvos de toque) |
 
-**Quando ativa:** "/squad", "inicia uma nova task", "vamos fazer a feature X com a squad", "cria um app do zero com a squad", "corrige esse bug com a squad". O ponto de entrada é sempre o `squad-orchestrator`. Veja o passo a passo completo em [Como usar a Squad](#como-usar-a-squad).
+**Quando ativa:** "/squad", "Maestro, ...", "inicia uma nova task", "vamos fazer a feature X com a squad", "cria um app do zero com a squad", "corrige esse bug com a squad". O ponto de entrada é sempre o `squad-orchestrator` (**Maestro**). Veja o passo a passo completo em [Como usar a Squad](#como-usar-a-squad).
 
 ---
 
@@ -339,15 +339,15 @@ touch $PROJETO/docs/tasks/.gitkeep
 
 #### 2. Iniciando uma task
 
-No chat do assistente, chame o orquestrador com o pedido (pode ser só um título, o PM completa o resto com perguntas). Exemplos por tipo:
+No chat do assistente, chame o **Maestro** (orquestrador) com o pedido (pode ser só um título, o PM completa o resto com perguntas). Exemplos por tipo:
 
 ```text
 /squad Criar do zero um app Flutter de controle de gastos pessoais        # NEW_PROJECT
-/squad Tela de extrato com filtro por período                             # FEATURE
+Maestro, implementa a tela de extrato com filtro por período              # FEATURE
 /squad Bug: o saldo não atualiza depois de excluir uma transação          # BUGFIX
 ```
 
-ou em linguagem natural ("usa a squad para corrigir o bug do saldo").
+ou em linguagem natural ("Maestro, corrige o bug do saldo"). Maestro **nunca mexe no código nem escreve artefatos dos especialistas por conta própria** — ele gerencia apenas o `00-state.md` e delega cada fase para um subagente dedicado via `invoke_subagent`.
 
 Antes de tudo o orquestrador (Passo 0):
 
