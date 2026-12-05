@@ -225,6 +225,8 @@ As skills se apoiam em 3 **rules** em `.agents/rules/`:
 
 ```
 flutter-rules-and-skills/
+├── LICENSE
+├── NOTICE
 ├── README.md
 ├── .agents/
 │   ├── rules/
@@ -463,4 +465,9 @@ As skills funcionam com qualquer projeto Flutter. As únicas dependências exter
 
 ## Licença
 
-Uso pessoal e de time. Adapte livremente para seu projeto.
+Distribuído sob a **[Apache License 2.0](LICENSE)** — Copyright © 2026 **Carlos André Couto**.
+
+Você pode usar, copiar e adaptar livremente estas skills, rules e scripts em projetos pessoais ou comerciais, desde que:
+
+1. Mantenha uma cópia da [LICENSE](LICENSE) e os avisos de atribuição do arquivo [NOTICE](NOTICE) nas redistribuições.
+2. Indique nos arquivos caso tenha feito modificações em relação ao original.
