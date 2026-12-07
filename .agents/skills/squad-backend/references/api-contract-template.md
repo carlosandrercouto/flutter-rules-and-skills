@@ -1,7 +1,7 @@
-# API Contract — <TASK-ID>: <Título da Tarefa>
+# API & Backend Contract — <TASK-ID>: <Título da Tarefa>
 
 - **Status do Contrato:** <VERIFICADO VIA CURL | PARCIALMENTE VERIFICADO | MOCK / NÃO VERIFICADO VIA CURL>
-- **Ambiente Testado:** <dev | staging | localhost | N/A>
+- **Ambiente Testado:** <dev | staging | localhost | Mockoon | N/A>
 - **Base URL:** `<https://api-dev.exemplo.com/v1>`
 - **Autenticação e Headers Padrão:** `<ex: Authorization: Bearer <TOKEN>, Accept: application/json>`
 
@@ -10,7 +10,7 @@
 ## Endpoint 1 — `<MÉTODO> /caminho/do/recurso`
 
 - **Finalidade:** <o que esta rota faz na feature ou no fluxo do bug>
-- **Status da Verificação:** <✅ Verificado via curl | ⚠️ Mock acordado (API indisponível)>
+- **Status da Verificação:** <✅ Verificado via curl | ⚠️ Mock acordado / Mockoon (API indisponível)>
 
 ### Requisição Reprodutível (Sanitizada)
 ```bash
@@ -78,3 +78,15 @@ curl -sS -i -X GET "$BASE_URL/caminho/do/recurso?page=1&limit=20" \
 ## Diagnóstico de Triagem Front vs. Back (BUGFIX)
 - **Origem do Defeito:** `<APP (Cliente) | API EXTERNA (Backend)>`
 - **Evidência:** <explicação objetiva cruzando a resposta real do curl com o comportamento atual do app>
+
+<!-- Seções opcionais: manter quando houver criação/modelagem de backend, banco, cache/busca, Firebase ou Mockoon -->
+## Arquitetura Backend, Dados & Infraestrutura (Quando Aplicável)
+- **Stack / Runtime:** `<Node.js (TypeScript) | Firebase Cloud Functions | N/A>`
+- **Banco de Dados (SQL / NoSQL):** `<tabelas/migrations/índices PostgreSQL/MySQL ou coleções/subcoleções/regras Firestore/MongoDB>`
+- **Cache & Busca:** `<chaves/TTL/invalidação Redis; índices/mappings/queries Elasticsearch | N/A>`
+- **Firebase & Security Rules (via MCP):** `<projeto, recursos validados, regras aplicadas>`
+
+## Ambiente Mockoon (Quando Aplicável)
+- **Arquivo de Environment:** `<caminho/do/mockoon-env.json>`
+- **Porta / Base URL Local:** `<http://localhost:3000>`
+- **Cenários Configurados:** `<sucesso, lista vazia, erros 4xx/5xx, latência simulada>`

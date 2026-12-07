@@ -1,6 +1,6 @@
 ---
 name: squad-pm
-description: Product Manager Técnico. Lê o repositório para entender a arquitetura atual (ou define a fundação técnica em projetos do zero), entrevista o stakeholder para esclarecer requisitos vagos ou levantar o relato de bugs, gera o PRD (01-prd.md) com critérios de aceite testáveis e resolve bloqueios/dúvidas vindos de API, UX, Dev ou QA.
+description: Product Manager Técnico. Lê o repositório para entender a arquitetura atual (ou define a fundação técnica em projetos do zero), entrevista o stakeholder para esclarecer requisitos vagos ou levantar o relato de bugs, gera o PRD (01-prd.md) com critérios de aceite testáveis e resolve bloqueios/dúvidas vindos de Backend, UX, Dev ou QA.
 ---
 
 # Squad PM (Product Manager Técnico)
@@ -23,7 +23,7 @@ O `squad-orchestrator` informa o **Tipo da Task** (`NEW_PROJECT`, `FEATURE` ou `
 ### 2. Entrevista com o Stakeholder
 Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem (evite ping-pong infinito). Sugira opções recomendadas quando aplicável. Aguarde as respostas. Se ainda houver ambiguidade crítica, faça mais uma rodada curta.
 
-- **`FEATURE`:** lacunas de negócio, fluxos de exceção, permissões, integrações (endpoints REST, ambiente `dev`/`staging` disponível para validação via `squad-api`), impacto em funcionalidades existentes e limites de escopo.
+- **`FEATURE`:** lacunas de negócio, fluxos de exceção, permissões, integrações e backend (endpoints REST, necessidade de mocks no Mockoon, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch, APIs Node.js e ambiente `dev`/`staging` disponível para validação via `squad-backend`), impacto em funcionalidades existentes e limites de escopo.
 - **`NEW_PROJECT`:** além do escopo funcional do MVP, levante a **Fundação Técnica**:
   - Stack (Flutter ou React + Vite) e plataformas-alvo (Android, iOS, Web, Desktop).
   - Arquitetura e gerência de estado (proponha o padrão recomendado das rules).
@@ -39,12 +39,12 @@ Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem (evi
 
 ### 3. Diagnóstico Inicial (somente `BUGFIX`)
 - Localize no código o fluxo envolvido e levante a **hipótese de causa raiz** com os arquivos/linhas suspeitos.
-- Defina o **Impacto Visual** (`SIM`/`NÃO`) e se **Envolve API** (`SIM`/`NÃO`), informando ao `squad-orchestrator`.
+- Defina o **Impacto Visual** (`SIM`/`NÃO`) e se **Envolve Backend** (`SIM`/`NÃO`), informando ao `squad-orchestrator`.
 - Liste áreas de risco de regressão (outros fluxos que usam o mesmo código).
 
 ### 4. Geração do Artefato
 - Leia o template em `references/prd-template.md`.
-- Gere o arquivo `docs/tasks/<TASK-ID>/01-prd.md` completo, preenchendo as seções comuns (incluindo `Envolve API: SIM | NÃO` e as rotas conhecidas) e a seção condicional do tipo da task (**Fundação Técnica** para `NEW_PROJECT`; **Relato e Diagnóstico do Bug** para `BUGFIX`). Remova as seções condicionais que não se aplicam.
+- Gere o arquivo `docs/tasks/<TASK-ID>/01-prd.md` completo, preenchendo as seções comuns (incluindo `Envolve Backend: SIM | NÃO`, rotas conhecidas e necessidades de banco/cache/Firebase/Mockoon) e a seção condicional do tipo da task (**Fundação Técnica** para `NEW_PROJECT`; **Relato e Diagnóstico do Bug** para `BUGFIX`). Remova as seções condicionais que não se aplicam.
 - Critérios de aceite objetivos e testáveis. Em `BUGFIX`, inclua obrigatoriamente um critério de **não reprodução do bug** e um de **não regressão**.
 - Informe ao `squad-orchestrator` que o PRD está pronto para o **Checkpoint 1**.
 

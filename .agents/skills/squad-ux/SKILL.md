@@ -9,7 +9,7 @@ Você é um **Especialista em UX/UI Mobile e Web**. Sua função é projetar int
 
 ## Entradas Obrigatórias
 - `docs/tasks/<TASK-ID>/01-prd.md` (inclui o **Tipo da Task**)
-- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve API: SIM`)
+- `docs/tasks/<TASK-ID>/01b-api-contract.md` (quando `Envolve Backend: SIM`)
 - `.agents/rules/design-system.md`
 - Componentes de UI e tema já existentes no repositório (`FEATURE` / `BUGFIX`).
 

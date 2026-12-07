@@ -204,8 +204,8 @@ Conjunto de 6 skills que funcionam como uma **squad de agentes** com papéis def
 |-------|-------|---------|
 | [squad-orchestrator](.agents/skills/squad-orchestrator/SKILL.md) | **Maestro**, orquestrador central (hub-and-spoke): nunca edita código nem escreve specs; apenas confere a branch, classifica a task, controla o `00-state.md`, conduz checkpoints e **delega** cada fase via `invoke_subagent` | `00-state.md` |
 | [squad-pm](.agents/skills/squad-pm/SKILL.md) | PM Técnico: inspeciona o repo, entrevista você e escreve o PRD (com Fundação Técnica em projeto novo e Relato/Diagnóstico em bug). Também resolve dúvidas escaladas | `01-prd.md` |
-| [squad-api](.agents/skills/squad-api/SKILL.md) | Backend Inspector (sob demanda quando `Envolve API: SIM`): dispara `curl` seguro, valida contratos REST reais, isola Front vs. Back em bugs e gera fixtures sanitizadas | `01b-api-contract.md` |
-| [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD (e o contrato real da API) em blueprint de telas, componentes e os 4 estados. Define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
+| [squad-backend](.agents/skills/squad-backend/SKILL.md) | Backend Specialist (sob demanda quando `Envolve Backend: SIM`): APIs Node.js RESTful, Firebase (com MCP), bancos SQL/NoSQL, Redis/Elasticsearch, mocks Mockoon, validação via `curl` e triagem Front vs. Back | `01b-api-contract.md` |
+| [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD (e o contrato real da API/Backend) em blueprint de telas, componentes e os 4 estados. Define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
 | [squad-dev](.agents/skills/squad-dev/SKILL.md) | Senior Dev: fundação do projeto (scaffold, lint, tema, testes), implementação de features e protocolo de correção de bug (teste que falha primeiro + correção mínima) | Código + testes |
 | [squad-qa-cr](.agents/skills/squad-qa-cr/SKILL.md) | QA & Code Review: Gate 1 (análise estática) + Gate 2 (validação funcional), com verificações específicas de fundação, regressão e não reprodução do bug | `03-qa-report.md` |
 
@@ -279,7 +279,7 @@ flutter-rules-and-skills/
 │       │   ├── SKILL.md
 │       │   └── references/
 │       │       └── prd-template.md
-│       ├── squad-api/
+│       ├── squad-backend/
 │       │   ├── SKILL.md
 │       │   └── references/
 │       │       └── api-contract-template.md
@@ -364,8 +364,8 @@ Depois cria `docs/tasks/<TASK-ID>/` (ex: `TASK-001-extrato-filtro` ou `BUG-001-s
 | Etapa | `NEW_PROJECT` | `FEATURE` | `BUGFIX` sem impacto visual | `BUGFIX` com impacto visual |
 |-------|---------------|-----------|-----------------------------|-----------------------------|
 | PM | PRD + Fundação Técnica | PRD | PRD + Relato e Diagnóstico | PRD + Relato e Diagnóstico |
-| Checkpoint 1 | ✅ | ✅ | ✅ (única aprovação antes do código/API) | ✅ |
-| API (`squad-api`) | Se `Envolve API: SIM` | Se `Envolve API: SIM` | Se `Envolve API: SIM` (triagem Front vs. Back) | Se `Envolve API: SIM` (triagem Front vs. Back) |
+| Checkpoint 1 | ✅ | ✅ | ✅ (única aprovação antes do código/Backend) | ✅ |
+| Backend (`squad-backend`) | Se `Envolve Backend: SIM` | Se `Envolve Backend: SIM` | Se `Envolve Backend: SIM` (triagem Front vs. Back) | Se `Envolve Backend: SIM` (triagem Front vs. Back) |
 | UX | Tema base + telas do MVP | Telas da feature | ⏭️ pula | Só o trecho afetado (antes/depois) |
 | Checkpoint 2 | ✅ | ✅ | ⏭️ pula | ✅ |
 | Dev | Fundação + implementação | Implementação + testes | Protocolo de correção | Protocolo de correção |
@@ -378,12 +378,12 @@ flowchart TD
     P0 --> PM["squad-pm: inspeciona repo + entrevista"]
     PM --> C1{"CHECKPOINT 1: aprova o PRD?"}
     C1 -- não --> PM
-    C1 -- "sim, Envolve API: SIM" --> API["squad-api: valida contrato via curl (01b-api-contract.md)"]
-    C1 -- "sim, sem API e BUGFIX sem impacto visual" --> DEV
-    C1 -- "sim, sem API" --> UX["squad-ux: gera 02-ux-spec.md"]
-    API -- "defeito na API externa" --> BAPI["BLOCKED: aguarda backend ou contorno"]
-    API -- "ok, BUGFIX sem impacto visual" --> DEV
-    API -- ok --> UX
+    C1 -- "sim, Envolve Backend: SIM" --> BACKEND["squad-backend: backend/Mockoon/Firebase ou curl (01b-api-contract.md)"]
+    C1 -- "sim, sem Backend e BUGFIX sem impacto visual" --> DEV
+    C1 -- "sim, sem Backend" --> UX["squad-ux: gera 02-ux-spec.md"]
+    BACKEND -- "defeito na API externa" --> BAPI["BLOCKED: aguarda backend ou contorno"]
+    BACKEND -- "ok, BUGFIX sem impacto visual" --> DEV
+    BACKEND -- ok --> UX
     UX --> C2{"CHECKPOINT 2: aprova a UX Spec?"}
     C2 -- não --> UX
     C2 -- "sim, NEW_PROJECT" --> F["squad-dev: fundação do projeto"]
@@ -400,7 +400,7 @@ flowchart TD
 |---------|----------------|
 | **Entrevista do PM** | Responde às perguntas numeradas (o PM já leu o código, então só pergunta o que não dá pra deduzir). Em projeto novo, decide a fundação (stack, plataformas, arquitetura, estado, rotas, backend, identidade visual). Em bug, informa passos para reproduzir, esperado vs. atual, ambiente e evidências |
 | **Checkpoint 1** | Lê o resumo do `01-prd.md` (regras, fora de escopo, critérios de aceite `CA-XX`) e aprova ou pede ajustes. Em projeto novo, aprova a Fundação Técnica. Em bug, aprova o diagnóstico (causa raiz provável) e o plano de correção |
-| **Inspeção de API (`squad-api`)** | Se `Envolve API: SIM`, valida endpoints em `dev`/`staging` via `curl` (mascarando tokens e PII). Para métodos mutáveis (`POST`/`PUT`/`PATCH`/`DELETE`) ou produção, pede sua confirmação explícita antes de disparar. Se o bug estiver no servidor, trava como `BLOCKED: Defeito na API externa` com a evidência pronta |
+| **Backend & Integração (`squad-backend`)** | Se `Envolve Backend: SIM`, atua conforme o PRD: cria/configura mocks no Mockoon, APIs Node.js, recursos Firebase (priorizando o MCP do Firebase), bancos SQL/NoSQL, cache Redis/Elasticsearch ou valida endpoints em `dev`/`staging` via `curl` (mascarando tokens e PII). Para métodos mutáveis (`POST`/`PUT`/`PATCH`/`DELETE`) em APIs reais ou produção, pede sua confirmação explícita antes de disparar. Se o bug estiver em API externa, trava como `BLOCKED: Defeito na API externa` com a evidência pronta |
 | **Checkpoint 2** | Lê o resumo do `02-ux-spec.md` (fluxo, componentes reutilizados/novos, 4 estados de tela, tema base ou antes/depois) e aprova ou pede ajustes |
 | **Dúvida escalada** | Se UX, Dev ou QA encontrar lacuna, a task fica `BLOCKED: Dúvida para o PM`. O PM te faz a pergunta em linguagem de negócio, atualiza o PRD (com histórico de revisões) e o fluxo retoma de onde parou |
 | **Reclassificação** | Se o "bug" for na verdade comportamento nunca especificado, ou a correção exigir redesenho, o PM confirma com você e a task muda de tipo (ex: `BUGFIX` → `FEATURE`) |
@@ -412,7 +412,7 @@ flowchart TD
 docs/tasks/TASK-001-extrato-filtro/
 ├── 00-state.md          # máquina de estados (orchestrator)
 ├── 01-prd.md            # fonte única da verdade (squad-pm)
-├── 01b-api-contract.md  # contrato REST verificado via curl + fixtures sanitizadas (squad-api; quando Envolve API: SIM)
+├── 01b-api-contract.md  # contrato REST/backend verificado + fixtures sanitizadas (squad-backend; quando Envolve Backend: SIM)
 ├── 02-ux-spec.md        # blueprint de telas e estados (squad-ux; não existe em BUGFIX sem impacto visual)
 └── 03-qa-report.md      # veredito APPROVED / CHANGES_REQUESTED (squad-qa-cr)
 ```
@@ -429,7 +429,7 @@ Como todo o handoff é em Markdown, você pode **pausar e retomar** a task em ou
 Cada skill também pode ser chamada sozinha, desde que os artefatos de entrada existam:
 
 - "Gera só o PRD dessa feature" → `squad-pm`
-- "Valida o contrato da API / dispara curl na rota X" → `squad-api` (gera `01b-api-contract.md` com fixtures sanitizadas)
+- "Valida o contrato da API / cria mock no Mockoon / modela banco ou Firebase" → `squad-backend` (gera `01b-api-contract.md` com fixtures sanitizadas)
 - "Faz a UX Spec da TASK-001" → `squad-ux` (exige `01-prd.md`)
 - "Roda o QA da TASK-001" → `squad-qa-cr` (exige `01-prd.md` e, quando existir, `02-ux-spec.md`)
 
@@ -461,7 +461,7 @@ As skills funcionam com qualquer projeto Flutter. As únicas dependências exter
 | Chrome/Edge | `coverage_report.py --png` | Só se quiser PNG |
 | Flutter SDK | `squad-dev`, `squad-qa-cr` (projetos Flutter) | Só para Flutter |
 | Node.js + npm | `squad-dev`, `squad-qa-cr` (projetos React/Vite) | Só para React/Vite |
-| `curl` | `squad-api` (inspeção de endpoints REST) | Só quando `Envolve API: SIM` |
+| `curl` | `squad-backend` (inspeção de endpoints REST) | Só quando `Envolve Backend: SIM` e houver API para testar |
 
 ## Licença
 
