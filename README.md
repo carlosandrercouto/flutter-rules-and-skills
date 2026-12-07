@@ -205,7 +205,7 @@ Conjunto de 6 skills que funcionam como uma **squad de agentes** com papéis def
 | [squad-orchestrator](.agents/skills/squad-orchestrator/SKILL.md) | **Maestro**, orquestrador central (hub-and-spoke): nunca edita código nem escreve specs; apenas confere a branch, classifica a task, controla o `00-state.md`, conduz checkpoints e **delega** cada fase via `invoke_subagent` | `00-state.md` |
 | [squad-pm](.agents/skills/squad-pm/SKILL.md) | PM Técnico: inspeciona o repo, entrevista você e escreve o PRD (com Fundação Técnica em projeto novo e Relato/Diagnóstico em bug). Também resolve dúvidas escaladas | `01-prd.md` |
 | [squad-backend](.agents/skills/squad-backend/SKILL.md) | Backend Specialist (sob demanda quando `Envolve Backend: SIM`): APIs Node.js RESTful, Firebase (com MCP), bancos SQL/NoSQL, Redis/Elasticsearch, mocks Mockoon, validação via `curl` e triagem Front vs. Back | `01b-api-contract.md` |
-| [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD (e o contrato real da API/Backend) em blueprint de telas, componentes e os 4 estados. Define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
+| [squad-ux](.agents/skills/squad-ux/SKILL.md) | UX/UI Architect: traduz o PRD (e o contrato real da API/Backend) em blueprint de telas, componentes e os 4 estados. Integra com Figma via MCP (Modo Leitura ou Criação), define o tema base em projeto novo e o antes/depois em bug visual | `02-ux-spec.md` |
 | [squad-dev](.agents/skills/squad-dev/SKILL.md) | Senior Dev: fundação do projeto (scaffold, lint, tema, testes), implementação de features e protocolo de correção de bug (teste que falha primeiro + correção mínima) | Código + testes |
 | [squad-qa-cr](.agents/skills/squad-qa-cr/SKILL.md) | QA & Code Review: Gate 1 (análise estática) + Gate 2 (validação funcional), com verificações específicas de fundação, regressão e não reprodução do bug | `03-qa-report.md` |
 
@@ -285,8 +285,10 @@ flutter-rules-and-skills/
 │       │       └── api-contract-template.md
 │       ├── squad-ux/
 │       │   ├── SKILL.md
-│       │   └── references/
-│       │       └── ux-spec-template.md
+│       │   ├── references/
+│       │   │   └── ux-spec-template.md
+│       │   └── scripts/
+│       │       └── setup_figma_mcp.sh
 │       ├── squad-dev/
 │       │   └── SKILL.md
 │       └── squad-qa-cr/
@@ -401,7 +403,7 @@ flowchart TD
 | **Entrevista do PM** | Responde às perguntas numeradas (o PM já leu o código, então só pergunta o que não dá pra deduzir). Em projeto novo, decide a fundação (stack, plataformas, arquitetura, estado, rotas, backend, identidade visual). Em bug, informa passos para reproduzir, esperado vs. atual, ambiente e evidências |
 | **Checkpoint 1** | Lê o resumo do `01-prd.md` (regras, fora de escopo, critérios de aceite `CA-XX`) e aprova ou pede ajustes. Em projeto novo, aprova a Fundação Técnica. Em bug, aprova o diagnóstico (causa raiz provável) e o plano de correção |
 | **Backend & Integração (`squad-backend`)** | Se `Envolve Backend: SIM`, atua conforme o PRD: cria/configura mocks no Mockoon, APIs Node.js, recursos Firebase (priorizando o MCP do Firebase), bancos SQL/NoSQL, cache Redis/Elasticsearch ou valida endpoints em `dev`/`staging` via `curl` (mascarando tokens e PII). Para métodos mutáveis (`POST`/`PUT`/`PATCH`/`DELETE`) em APIs reais ou produção, pede sua confirmação explícita antes de disparar. Se o bug estiver em API externa, trava como `BLOCKED: Defeito na API externa` com a evidência pronta |
-| **Checkpoint 2** | Lê o resumo do `02-ux-spec.md` (fluxo, componentes reutilizados/novos, 4 estados de tela, tema base ou antes/depois) e aprova ou pede ajustes |
+| **Checkpoint 2** | Lê o resumo do `02-ux-spec.md` (fluxo, componentes reutilizados/novos, 4 estados de tela, tema base ou antes/depois e, quando houver Figma, link/`node-id` dos frames validados) e aprova ou pede ajustes |
 | **Dúvida escalada** | Se UX, Dev ou QA encontrar lacuna, a task fica `BLOCKED: Dúvida para o PM`. O PM te faz a pergunta em linguagem de negócio, atualiza o PRD (com histórico de revisões) e o fluxo retoma de onde parou |
 | **Reclassificação** | Se o "bug" for na verdade comportamento nunca especificado, ou a correção exigir redesenho, o PM confirma com você e a task muda de tipo (ex: `BUGFIX` → `FEATURE`) |
 | **Checkpoint 3** | Revisa a entrega e o `03-qa-report.md` e autoriza (ou não) o commit. Nada é commitado sem sua permissão |
@@ -442,6 +444,59 @@ O Dev e o QA executam os comandos da stack, então eles precisam funcionar no pr
 
 Em `NEW_PROJECT` esses comandos são configurados pelo próprio Dev na fase de fundação. Em projetos existentes, se algum script não existir, o Dev sinaliza a dúvida em vez de criar configuração por conta própria.
 
+#### 7. Configuração opcional dos MCPs (Figma e Firebase)
+
+A Squad funciona 100% em Markdown sem nenhum MCP instalado, mas ganha muito mais precisão quando conectada aos MCPs do **Figma** (`squad-ux`, `squad-dev`, `squad-qa-cr`) e do **Firebase** (`squad-backend`):
+
+- **`figma-read` (Modo A — Leitura / Empresarial):** lê protótipos existentes (mesmo com permissão `Can View`) via `figma-developer-mcp`, sem nunca editar o arquivo.
+- **`figma-bridge` (Modo B — Criação Bidirecional / Projeto Pessoal):** cria wireframes/frames diretamente no Figma Desktop via `figma-mcp-bridge` (em uma página/seção dedicada à task, validada via screenshot).
+- **`firebase-mcp-server`:** permite ao `squad-backend` inspecionar projetos, SDK config e Security Rules diretamente no Firebase.
+
+**Instalação automatizada dos MCPs do Figma (recomendado):**
+
+Execute o script incluído em `squad-ux` (ele clona/compila o `figma-mcp-bridge`, faz backup `.bak` do seu `mcp_config.json` e preserva todos os servidores já configurados):
+
+```bash
+# Configura figma-read + figma-bridge (solicita seu Figma Personal Access Token de forma oculta)
+.agents/skills/squad-ux/scripts/setup_figma_mcp.sh
+
+# Ou apenas um dos modos:
+.agents/skills/squad-ux/scripts/setup_figma_mcp.sh --mode read
+.agents/skills/squad-ux/scripts/setup_figma_mcp.sh --mode bridge
+```
+
+> Ao configurar o `figma-bridge`, o script informa o caminho exato do `manifest.json` para importar no **Figma Desktop** (`Plugins → Development → Import plugin from manifest...`). Depois, reinicie o Antigravity.
+
+**Configuração manual no `~/.gemini/config/mcp_config.json`:**
+
+```json
+{
+  "mcpServers": {
+    "firebase-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "firebase-tools@latest", "mcp"]
+    },
+    "figma-read": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--figma-api-key=<SEU_FIGMA_PERSONAL_ACCESS_TOKEN>",
+        "--stdio"
+      ]
+    },
+    "figma-bridge": {
+      "command": "node",
+      "args": [
+        "/caminho/para/tools/figma-mcp-bridge/server/dist/index.js"
+      ]
+    }
+  }
+}
+```
+
+> **Segurança:** nunca versione seu `mcp_config.json` nem cole tokens reais em arquivos de task (`docs/tasks/`).
+
 ### Skills pessoais vs. projeto
 
 - **No projeto**: todos os devs do time usam (salvo no repositório)
@@ -462,6 +517,8 @@ As skills funcionam com qualquer projeto Flutter. As únicas dependências exter
 | Flutter SDK | `squad-dev`, `squad-qa-cr` (projetos Flutter) | Só para Flutter |
 | Node.js + npm | `squad-dev`, `squad-qa-cr` (projetos React/Vite) | Só para React/Vite |
 | `curl` | `squad-backend` (inspeção de endpoints REST) | Só quando `Envolve Backend: SIM` e houver API para testar |
+| MCP `figma-read` / `figma-bridge` | `squad-ux`, `squad-dev`, `squad-qa-cr` (protótipos Figma) | Opcional (fallback para Markdown puro) |
+| MCP `firebase-mcp-server` | `squad-backend` (projetos Firebase) | Opcional |
 
 ## Licença
 

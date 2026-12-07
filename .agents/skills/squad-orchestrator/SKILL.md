@@ -33,7 +33,8 @@ Antes de delegar a qualquer especialista:
    - **`BUGFIX`** — Correção de bug em projeto existente.
 3. **Para `BUGFIX`, defina com o PM o Impacto Visual:** `SIM` se o bug afeta layout, estados de tela, navegação ou interação visível; `NÃO` se é lógica, dados, integração, performance ou crash sem mudança de UI.
 4. **Defina com o PM se `Envolve Backend`:** `SIM` sempre que a task envolver endpoint REST novo/alterado, inspeção via `curl`, criação/atualização de mocks no **Mockoon**, backend **Node.js**, **Firebase** (Functions, Firestore, Auth, Storage, Security Rules), modelagem de banco **SQL/NoSQL**, cache/busca (**Redis**/**Elasticsearch**) ou triagem Front vs. Back em bugs; `NÃO` quando for puramente visual, local ou sem integração/infraestrutura backend.
-5. Inconsistências bloqueiam a classificação: `FEATURE` ou `BUGFIX` em repositório vazio, ou `NEW_PROJECT` em repositório que já possui app. Confirme com o usuário antes de prosseguir.
+5. **Identifique o `Modo Figma` (com o PM):** se o usuário já forneceu link/`node-id` do Figma no pedido inicial, registre imediatamente como `LEITURA` e repasse ao `squad-pm`; caso contrário, o `squad-pm` confirma na entrevista se a task usará `LEITURA` (link Figma via `figma-read`), `CRIAÇÃO` (wireframe no Figma Desktop via `figma-bridge`) ou `N/A` (apenas Markdown).
+6. Inconsistências bloqueiam a classificação: `FEATURE` ou `BUGFIX` em repositório vazio, ou `NEW_PROJECT` em repositório que já possui app. Confirme com o usuário antes de prosseguir.
 
 ## Máquina de Estados (`docs/tasks/<TASK-ID>/00-state.md`)
 
@@ -43,6 +44,8 @@ Crie a pasta `docs/tasks/<TASK-ID>/` (ex: `TASK-001-nome-curto`, `BUG-001-nome-c
 - **Tipo da Task:** `[NEW_PROJECT | FEATURE | BUGFIX]`
 - **Impacto Visual (BUGFIX):** `[SIM | NÃO | N/A]`
 - **Envolve Backend:** `[SIM | NÃO]`
+- **Modo Figma:** `[LEITURA | CRIAÇÃO | N/A]`
+- **Referência Figma:** `<URL / node-id | Criar página/seção na task | N/A>`
 - **Stack Detectada:** `[Flutter | React+Vite | A definir no PRD (NEW_PROJECT)]`
 - **Branch:** `<nome da branch | sem git>`
 - **Fase Atual:** `[PM | CHECKPOINT_1 | BACKEND | UX | CHECKPOINT_2 | FOUNDATION | DEV | QA_CR | CHECKPOINT_3 | DONE | BLOCKED]`
@@ -81,7 +84,7 @@ Crie a pasta `docs/tasks/<TASK-ID>/` (ex: `TASK-001-nome-curto`, `BUG-001-nome-c
    - Delegue via `invoke_subagent` ao `squad-ux` passando `01-prd.md`, `01b-api-contract.md` (quando existir) e o Tipo da Task.
    - Aguarde a geração de `02-ux-spec.md`.
 5. **CHECKPOINT 2 (Aprovação Humana)** — sempre que a Fase 2 ocorrer:
-   - **PARE A EXECUÇÃO.** Apresente o resumo do `02-ux-spec.md` (fluxo, componentes e estados; tema base em `NEW_PROJECT`; antes/depois em `BUGFIX`) e peça aprovação explícita antes de iniciar a codificação.
+   - **PARE A EXECUÇÃO.** Apresente o resumo do `02-ux-spec.md` (fluxo, componentes e estados; tema base em `NEW_PROJECT`; antes/depois em `BUGFIX`). Se `Modo Figma` for `LEITURA` ou `CRIAÇÃO`, inclua no resumo o link/`node-id` dos frames (e screenshot/validação visual quando criados via `figma-bridge`) e peça aprovação explícita antes de iniciar a codificação.
 6. **Fase 3 — Senior Developer (`squad-dev`):**
    - Delegue via `invoke_subagent` ao `squad-dev` passando o Tipo da Task, `01-prd.md`, `01b-api-contract.md` (quando existir) e `02-ux-spec.md` (quando existir).
    - `NEW_PROJECT`: o `squad-dev` executa primeiro a **Fundação** (fase `FOUNDATION`: scaffold, lint, tema base, estrutura de pastas, setup de testes) e depois a implementação.

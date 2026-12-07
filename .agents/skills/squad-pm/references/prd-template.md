@@ -3,6 +3,8 @@
 - **Tipo da Task:** <NEW_PROJECT | FEATURE | BUGFIX>
 - **Impacto Visual (BUGFIX):** <SIM | NÃO | N/A>
 - **Envolve Backend:** <SIM | NÃO>
+- **Modo Figma:** <LEITURA | CRIAÇÃO | N/A>
+- **Referência Figma:** <URL / node-id | Criar página/seção via figma-bridge | N/A>
 
 ## 1. Contexto Técnico do Repositório
 - **Stack:** <Flutter | React + Vite>

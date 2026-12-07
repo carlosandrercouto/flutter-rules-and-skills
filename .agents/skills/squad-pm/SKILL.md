@@ -23,12 +23,12 @@ O `squad-orchestrator` informa o **Tipo da Task** (`NEW_PROJECT`, `FEATURE` ou `
 ### 2. Entrevista com o Stakeholder
 Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem (evite ping-pong infinito). Sugira opções recomendadas quando aplicável. Aguarde as respostas. Se ainda houver ambiguidade crítica, faça mais uma rodada curta.
 
-- **`FEATURE`:** lacunas de negócio, fluxos de exceção, permissões, integrações e backend (endpoints REST, necessidade de mocks no Mockoon, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch, APIs Node.js e ambiente `dev`/`staging` disponível para validação via `squad-backend`), impacto em funcionalidades existentes e limites de escopo.
+- **`FEATURE`:** lacunas de negócio, fluxos de exceção, permissões, integrações e backend (endpoints REST, necessidade de mocks no Mockoon, Firebase, banco SQL/NoSQL, cache Redis/Elasticsearch, APIs Node.js e ambiente `dev`/`staging` disponível para validação via `squad-backend`), protótipo visual (**existe link/`node-id` no Figma**, deseja que o `squad-ux` crie wireframe no Figma Desktop via `figma-bridge`, ou apenas Markdown?), impacto em funcionalidades existentes e limites de escopo.
 - **`NEW_PROJECT`:** além do escopo funcional do MVP, levante a **Fundação Técnica**:
   - Stack (Flutter ou React + Vite) e plataformas-alvo (Android, iOS, Web, Desktop).
   - Arquitetura e gerência de estado (proponha o padrão recomendado das rules).
   - Navegação/rotas, backend/APIs/autenticação, persistência local.
-  - Identidade visual (cores da marca, tipografia) ou uso do `design-system.md` padrão.
+  - Identidade visual (cores da marca, tipografia) ou uso do `design-system.md` padrão, e definição do **Modo Figma** (link existente para leitura, criação de wireframes no Figma Desktop via `figma-bridge` ou apenas Markdown).
   - Internacionalização, analytics, CI e qualquer restrição de dependências.
 - **`BUGFIX`:** levante o **Relato do Bug**:
   - Passos para reproduzir, comportamento esperado vs. comportamento atual.
@@ -44,7 +44,7 @@ Faça perguntas **objetivas, numeradas e agrupadas** em uma única mensagem (evi
 
 ### 4. Geração do Artefato
 - Leia o template em `references/prd-template.md`.
-- Gere o arquivo `docs/tasks/<TASK-ID>/01-prd.md` completo, preenchendo as seções comuns (incluindo `Envolve Backend: SIM | NÃO`, rotas conhecidas e necessidades de banco/cache/Firebase/Mockoon) e a seção condicional do tipo da task (**Fundação Técnica** para `NEW_PROJECT`; **Relato e Diagnóstico do Bug** para `BUGFIX`). Remova as seções condicionais que não se aplicam.
+- Gere o arquivo `docs/tasks/<TASK-ID>/01-prd.md` completo, preenchendo as seções comuns (incluindo `Envolve Backend: SIM | NÃO`, `Modo Figma` / `Referência Figma`, rotas conhecidas e necessidades de banco/cache/Firebase/Mockoon) e a seção condicional do tipo da task (**Fundação Técnica** para `NEW_PROJECT`; **Relato e Diagnóstico do Bug** para `BUGFIX`). Remova as seções condicionais que não se aplicam.
 - Critérios de aceite objetivos e testáveis. Em `BUGFIX`, inclua obrigatoriamente um critério de **não reprodução do bug** e um de **não regressão**.
 - Informe ao `squad-orchestrator` que o PRD está pronto para o **Checkpoint 1**.
 

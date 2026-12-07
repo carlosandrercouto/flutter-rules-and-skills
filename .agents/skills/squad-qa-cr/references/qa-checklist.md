@@ -6,7 +6,8 @@
 
 ## Gate 1 — Análise Estática e Code Review
 - [ ] Linter / Analyzer (`flutter analyze` ou `eslint` + `tsc`) sem erros.
-- [ ] Aderência às `.agents/rules/` da stack e do Design System.
+- [ ] Aderência às `.agents/rules/` da stack e do Design System (sem cores/fontes/espaçamentos hardcoded copiados crus do Figma).
+- [ ] Aderência visual à seção **Referência Figma** do `02-ux-spec.md` `<ou N/A se sem Figma>`.
 - [ ] Código limpo, tipagem estrita e tratamento de exceções adequado.
 - [ ] Fidelidade ao `01b-api-contract.md` (models/`fromJson`/tipos, campos nulos, erros HTTP, Mockoon/infra backend quando aplicável e fixtures sanitizadas) `<ou N/A se sem Backend>`.
 - [ ] Cobertura de testes unitários e de widget/componente satisfatória.

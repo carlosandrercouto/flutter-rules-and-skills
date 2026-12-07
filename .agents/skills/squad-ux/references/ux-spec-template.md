@@ -1,6 +1,17 @@
 # UX/UI Spec — <TASK-ID>: <Título>
 
 - **Tipo da Task:** <NEW_PROJECT | FEATURE | BUGFIX>
+- **Modo Figma:** <LEITURA | CRIAÇÃO | N/A>
+
+<!-- Seção condicional: manter quando Modo Figma for LEITURA ou CRIAÇÃO -->
+## Referência Figma
+- **Link / File Key:** `<URL do Figma ou fileKey>`
+- **Página / Seção:** `<nome da página/seção inspecionada ou criada para a TASK-ID>`
+- **Node IDs por Tela / Estado:**
+  - `<Tela Principal (Success)>`: `<node-id>`
+  - `<Modal / Fluxo Secundário>`: `<node-id>`
+- **Assets / Ícones:** <listar o que reutilizar do projeto vs. o que exportar via `download_figma_images`>
+- **Estados Ausentes no Figma (cobertos nesta spec):** <ex: Loading, Empty e Error especificados abaixo conforme design-system.md>
 
 <!-- Seção condicional: manter somente em NEW_PROJECT -->
 ## 0. Tema Base (NEW_PROJECT)

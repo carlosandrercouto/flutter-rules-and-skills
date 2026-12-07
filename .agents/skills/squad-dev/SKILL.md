@@ -64,3 +64,13 @@ Siga o **Protocolo `FEATURE`** para cada funcionalidade do MVP.
 5. **Teste passando:** Confirme que o novo teste passa e que toda a suíte existente continua verde.
 6. **Regressão:** Revise os fluxos listados em **Risco de Regressão** do PRD e adicione testes onde não houver cobertura.
 7. **Registro na entrega:** Informe ao `squad-orchestrator` a causa raiz, o arquivo/linha corrigido, o teste de regressão criado (nome e caminho) e a evidência de que ele falhava antes e passa depois.
+
+## Integração com Figma (MCP — Somente Leitura)
+- Antes de implementar a UI, verifique se o `02-ux-spec.md` possui seção **Referência Figma** com link ou `node-id`.
+- **Modo estritamente somente leitura:** o `squad-dev` **nunca** cria, edita ou modifica frames no Figma.
+- Quando houver referência do Figma, consulte diretamente os nós via `figma-read` (`get_figma_data`, `download_figma_images`) — ou em modo somente leitura (`get_*`) via `figma-bridge` se o arquivo estiver aberto no Figma Desktop — para extrair medidas, tokens, textos e assets exatos antes de escrever o código, cruzando com o `02-ux-spec.md` e as `.agents/rules/` do projeto (`.agents/rules/design-system.md`).
+- **Precedência em caso de divergência:**
+  - Conflito de regra de negócio ou fluxo entre o Figma e o `01-prd.md` → **NÃO ASSUMA**, sinalize `BLOCKED: Dúvida para o PM`.
+  - Valores hex, fontes ou espaçamentos arbitrários do Figma → converta para os **tokens e componentes do tema do projeto** (`.agents/rules/design-system.md`), evitando hardcode fora do padrão.
+  - Estados ausentes no Figma (`Loading`, `Empty`, `Error`) → prevalece a especificação do `02-ux-spec.md`.
+- **Assets e ícones:** reutilize ícones/componentes já existentes no repositório antes de exportar novos SVGs/imagens do Figma.
