@@ -25,7 +25,7 @@ pessoal, nova ou já existente, siga esse esquema.
 
 ## Como identificar QUAL skill registrar
 
-- Se eu disser o nome ("registra a skill revisar-pr"), use esse nome.
+- Se eu disser o nome ("registra a skill fazer-code-review"), use esse nome.
 - Se eu disser "registra a nova skill" / "registra essa skill" sem nome,
   identifique pelo contexto da conversa: qual skill foi criada ou editada por
   último nesta sessão (arquivo escrito, ou skill que acabamos de discutir no

@@ -40,21 +40,6 @@ Monta o título + corpo da PR já preenchidos a partir do contexto do trabalho f
 
 ---
 
-### 🔍 [revisar-pr](.agents/skills/revisar-pr/SKILL.md)
-
-Code review de PR com foco em **bugs de verdade**, não lista exaustiva de estilo. A maior e mais detalhada skill da coleção (410 linhas).
-
-- **Dois modos:** PR (review de outro dev via `gh`/`glab`) e Local (self-review antes de abrir PR)
-- **Duas entregas:** levantamento técnico detalhado + mensagem pronta para colar no MR
-- Triagem inteligente: prioriza controller/use cases → data sources → DI/rotas → widgets
-- Checklist P1 completo: Result/Either mal usado, HTTP que não lança, async+UI sem `mounted`, ciclo de vida, DI/rotas, parsing defensivo
-- Reconhecimento genuíno de decisões bem tomadas (mesmo rigor que achado de bug)
-- Achados de contexto: conflitos com frentes paralelas, tokens duplicados, compliance de loja
-
-**Quando ativa:** "revisa a PR #123", "faz o code review", "revisa minha branch local".
-
----
-
 ### 💬 [comentarios-task-commits](.agents/skills/comentarios-task-commits/SKILL.md)
 
 Dois registros que nunca se misturam: comentário de task (humano) e mensagem de commit (técnica).
@@ -170,13 +155,15 @@ Atua como Tech Lead Sênior especialista em Flutter/Dart para mapear a arquitetu
 
 ### 🧐 [fazer-code-review](.agents/skills/fazer-code-review/SKILL.md)
 
-Auditoria técnica pragmática em Pull Requests ou branches locais como Tech Lead Sênior Flutter/Dart, guiada pelo contexto da task e por `.agents/rules/code-review-rules.md`.
+Auditoria técnica pragmática em Pull Requests (PRs/MRs) ou branches locais (self-review) como Tech Lead Sênior Flutter/Dart, guiada pelo contexto da task e por `.agents/rules/code-review-rules.md`.
 
-- **Gates obrigatórios:** exige `.agents/rules/code-review-rules.md` configurado e coleta prévia do contexto/critérios de aceite da task antes de ler o diff
-- **Auditoria em 3 pilares:** Clean Architecture (UI burra e domínio puro), boas práticas Dart (`async`/`mounted`, `Bad State`, Sound Null Safety, `final`/`const`, over-engineering/segurança) e efeitos colaterais/testes
-- **Saída objetiva por gravidade:** achados em 🔴 Grave, 🟡 Médio e 🟢 Leve com localização exata e sugestão pronta de correção
+- **Dois modos:** PR remota (`gh`/`glab`, entregando levantamento técnico + mensagem pronta para colar no MR) e Local (self-review pré-PR, entregando apenas o levantamento técnico)
+- **Gates obrigatórios:** exige `.agents/rules/code-review-rules.md` configurado e coleta prévia do contexto/critérios de aceite da task (e descrição da PR no modo PR) antes de ler o diff
+- **Triagem inteligente para PRs grandes:** leitura por risco (controllers/use cases → data sources/parsing → DI/rotas → widgets) e bom senso com código legado
+- **Auditoria em 3 pilares:** Clean Architecture (UI burra e domínio puro), prevenção de bugs Dart/Flutter (`Result`/`Either`, HTTP com `validateStatus`, `async`/`mounted`, concorrência, `Bad State`, DI/rotas, guarda de tipo vs. cast, blast radius de parse, `final`/`const`, segurança) e efeitos colaterais/sobras/testes
+- **Saída objetiva por gravidade:** achados em 🔴 Grave, 🟡 Médio e 🟢 Leve com localização clicável, descrição de impacto e sugestão pronta de correção (+ reconhecimento técnico quando genuíno)
 
-**Quando ativa:** "faça code review da pr", "faça cr da pr", "faça cr", "faça code review da pr ... ja dei checkout na branch".
+**Quando ativa:** "faça code review da pr", "faça cr", "revisa a PR #123", "CR dessa MR", "revisa minha task", "self review", "revisa minha branch local".
 
 ---
 
@@ -241,8 +228,6 @@ flutter-rules-and-skills/
 │       │       ├── kickoff-checklist.md
 │       │       └── stop-and-ask.md
 │       ├── abrir-pr/
-│       │   └── SKILL.md
-│       ├── revisar-pr/
 │       │   └── SKILL.md
 │       ├── comentarios-task-commits/
 │       │   └── SKILL.md
@@ -511,8 +496,8 @@ As skills funcionam com qualquer projeto Flutter. As únicas dependências exter
 | `mocktail` (Dart) | `escrever-testes` | Sim, para testes |
 | `Python 3` | Scripts de scaffold e cobertura | Só se usar os scripts |
 | `PyYAML` | `scaffold_tests.py` (lê pubspec.yaml) | Só se usar o scaffold |
-| `gh` CLI | `abrir-pr`, `revisar-pr` (modo PR) | Só para GitHub |
-| `glab` CLI | `abrir-pr`, `revisar-pr` (modo PR) | Só para GitLab |
+| `gh` CLI | `abrir-pr`, `fazer-code-review` (modo PR) | Só para GitHub |
+| `glab` CLI | `abrir-pr`, `fazer-code-review` (modo PR) | Só para GitLab |
 | Chrome/Edge | `coverage_report.py --png` | Só se quiser PNG |
 | Flutter SDK | `squad-frontend`, `squad-qa-cr` (projetos Flutter) | Só para Flutter |
 | Node.js + npm | `squad-frontend`, `squad-qa-cr` (projetos React/Vite) | Só para React/Vite |
