@@ -234,7 +234,7 @@ if [[ "$MODE" == "both" || "$MODE" == "bridge" ]]; then
     echo "  1. Abra o Figma Desktop"
     echo "  2. Va em Plugins -> Development -> Import plugin from manifest..."
     echo "  3. Selecione: $BRIDGE_MANIFEST"
-    echo "  4. Execute o plugin no arquivo desejado antes de acionar o squad-ux no Modo B"
+    echo "  4. Execute o plugin no arquivo desejado antes de acionar o squad-product-designer no Modo B"
   fi
 fi
 echo ""

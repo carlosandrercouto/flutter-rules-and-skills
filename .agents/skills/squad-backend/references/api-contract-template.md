@@ -67,7 +67,7 @@ curl -sS -i -X GET "$BASE_URL/caminho/do/recurso?page=1&limit=20" \
 }
 ```
 
-### Notas de Parsing e Armadilhas de Tipagem (Leitura Obrigatória para `squad-dev`)
+### Notas de Parsing e Armadilhas de Tipagem (Leitura Obrigatória para `squad-frontend`)
 - **Campos Nullable / Opcionais:** `<ex: notes pode vir null ou não vir no JSON>`
 - **Coerção Numérica:** `<ex: amount pode vir 150 (int) ou 150.50 (double) -> fazer (json['amount'] as num).toDouble() no Dart>`
 - **Datas e Enums:** `<ex: created_at em UTC ISO-8601; tratar enum desconhecido com fallback seguro>`
